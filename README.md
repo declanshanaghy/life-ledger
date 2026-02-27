@@ -60,6 +60,12 @@ Ship
 
 ---
 
+## Freya — Product Owner
+
+- [Product Brief](product-brief.md)
+
+---
+
 ## License
 
 See `LICENSE.md` for details.
