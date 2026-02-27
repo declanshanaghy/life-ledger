@@ -61,7 +61,7 @@ After I've answered all questions, produce the product brief in this exact forma
 
 ---
 
-IMPORTANT: Include ALL of the standard technical constraints listed above (Mermaid diagrams, idempotent deployment scripts, YAML config management) regardless of the project type — these are Fenrir Ledger team conventions that apply to every project.
+IMPORTANT: Include ALL of the standard technical constraints listed above (Mermaid diagrams, idempotent deployment scripts, YAML config management) regardless of the project type — these are Life Ledger team conventions that apply to every project.
 ```
 
 ---
@@ -78,11 +78,9 @@ When customizing ZeroForge, replace these placeholders across all files:
 
 | Placeholder | Description | Example |
 |-------------|-------------|---------|
-| `Fenrir Ledger` | Human-readable project name | Vulcan Brownout |
-| `fenrir-ledger` | Kebab-case slug for file/dir names | vulcan-brownout |
-| `fenrir-ledger-team` | Path to the team directory | vulcan-brownout-team |
+| `Life Ledger` | Human-readable project name | {{Project Name}} |
+| `life-ledger` | Kebab-case slug for file/dir names | {{project-slug}} |
 | `Freya` | Product Owner's name | Freya |
 | `FiremanDecko` | Principal Engineer's name | FiremanDecko |
 | `Luna` | UX Designer's name | Luna |
 | `Loki` | QA Tester's name | Loki |
-| `Credit card churners and rewards optimizers` | Target user description | Home Assistant users |

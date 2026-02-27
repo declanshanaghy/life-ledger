@@ -1,6 +1,6 @@
 # Team Setup
 
-4 AI agents building Fenrir Ledger to production:
+4 AI agents building Life Ledger to production:
 - **Product Owner** (Freya, Sonnet) + **UX Designer** (Luna, Sonnet): Collaborate on design briefs, wireframes, interactions
 - **Principal Engineer** (FiremanDecko, Sonnet): System design, API contracts, ADRs, sprint plans, implementation, QA handoff
 - **QA Tester** (Loki, Sonnet): Test plans, integration testing, quality reports, deployment scripts

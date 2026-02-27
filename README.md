@@ -2,7 +2,7 @@
 
 A personal life management ledger.
 
-> Bootstrapped from the Fenrir Ledger skeleton.
+> Bootstrapped from the life-ledger skeleton.
 
 ---
 

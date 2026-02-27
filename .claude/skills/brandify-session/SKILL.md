@@ -1,9 +1,9 @@
 ---
-name: export-wolf
-description: Use this skill when the user says "export-wolf", "export session", "save session as HTML", or provides a session name to archive. Exports the current Claude Code session to a styled HTML chronicle and updates the sessions index.
+name: brandify-session
+description: Use this skill when the user says "brandify-session", "export session", "save session as HTML", or provides a session name to archive. Exports the current Claude Code session to a styled HTML chronicle and updates the sessions index.
 ---
 
-# Export Wolf — Session Chronicle Generator
+# Brandify Session — Session Chronicle Generator
 
 Exports the current session to a styled HTML chronicle.
 Reads the raw session `.txt` export, renders it as a narrative HTML document, and updates `sessions/index.html`.
@@ -98,7 +98,7 @@ Each Act begins with a user message. In the transcript, user messages appear aft
 | ᛚ | Layout, structure, composition |
 | ᛜ | Hooks, connections, bindings |
 | ᛞ | Deployments, delivery |
-| ᛟ | Identity, branding, Fenrir-specific |
+| ᛟ | Identity, branding, project-specific |
 
 ### Session-level metadata to extract
 
@@ -129,7 +129,7 @@ Copy the CSS variables and font imports **exactly** from `sessions/wireframes-mo
 --teal:        #0a8c6e   (new / success)
 --fire:        #c94a0a   (error / warning)
 --amber:       #f59e0b   (user badge)
---violet:      #a78bfa   (luna / secondary)
+--violet:      #a78bfa   (secondary)
 --text:        #e8e4d4   (body text)
 --muted:       #8a8578   (captions)
 --subtle:      #3d3d52   (disabled / dim)
@@ -148,7 +148,7 @@ Fonts (Google Fonts):
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <title>ᚠ Session Chronicle: {{SESSION_TITLE}} · Fenrir Ledger</title>
+  <title>ᚠ Session Chronicle: {{SESSION_TITLE}}</title>
   <!-- Google Fonts -->
   <!-- Full CSS copied from wireframes-modals.html + any additions -->
 </head>
@@ -156,14 +156,13 @@ Fonts (Google Fonts):
 <div class="page">
 
   <nav class="back-nav" aria-label="Return to archive">
-    <a href="https://fenrir-ledger.vercel.app/sessions/" class="back-link">← ᛏ Session Archive</a>
+    <a href="sessions/" class="back-link">← ᛏ Session Archive</a>
   </nav>
 
   <!-- 1. Session Header -->
   <header class="session-header">
-    <span class="header-runes">ᚠ ᛖ ᚾ ᚱ ᛁ ᚱ ᛊ</span>
     <h1 class="session-title">{{SESSION_TITLE}}</h1>
-    <p class="session-subtitle">Session Chronicle · Fenrir Ledger</p>
+    <p class="session-subtitle">Session Chronicle</p>
     <div class="session-meta">
       <span>DATE <span class="val">{{DATE}}</span></span>
       <span>ACTS <span class="val">{{TOTAL_ACTS}}</span></span>
@@ -192,7 +191,7 @@ Fonts (Google Fonts):
         <!-- User message -->
         <div class="user-msg">
           <div class="msg-role">
-            <span class="role-badge badge-fireman">FiremanDecko</span>
+            <span class="role-badge badge-user">{{USER}}</span>
           </div>
           <p class="msg-text">{{USER_MESSAGE}}</p>
         </div>
@@ -210,7 +209,7 @@ Fonts (Google Fonts):
 
           <!-- Bug fix (if applicable) -->
           <div class="bug-box">
-            <p class="bug-label">🐺 Bug Fixed</p>
+            <p class="bug-label">🐛 Bug Fixed</p>
             <p class="bug-text">{{BUG_DESCRIPTION}}</p>
           </div>
 
@@ -230,9 +229,7 @@ Fonts (Google Fonts):
 
   <!-- 5. Footer -->
   <footer class="session-footer">
-    <p class="footer-cipher">ᚠ ᛖ ᚾ ᚱ ᛁ ᚱ ᛊ</p>
-    <p class="footer-text">{{SESSION_TITLE}} · Fenrir Ledger Session Chronicle</p>
-    <p class="footer-sub">The wolf remembers everything.</p>
+    <p class="footer-text">{{SESSION_TITLE}} · Session Chronicle</p>
   </footer>
 
 </div>
@@ -243,16 +240,16 @@ Fonts (Google Fonts):
 ### Component rules
 
 - Only include `code-block`, `bug-box`, `.changes` etc. when that Act actually has such content — omit empty sections
-- User messages: always `badge-fireman` (FiremanDecko) unless the content clearly comes from a different persona
+- User messages: use the actual username/persona from the transcript for `{{USER}}` and choose an appropriate badge class; default to `badge-user`
 - File chips:
   - `.chip-new` for newly created files (seen in `⏺ Write(...)`)
   - `.chip-mod` for edited files (seen in `⏺ Edit(...)`)
   - `.chip-mem` for memory/design doc writes
 - Roman numerals for act numbers: I II III IV V VI VII VIII IX X
 - The `footer-text` and `footer-sub` classes come from wireframes-modals.html — read that file to get their exact CSS
-- Always include `.back-nav` CSS and the `<nav class="back-nav">` block at the top of `.page` — it links back to the archive at `https://fenrir-ledger.vercel.app/sessions/`
-- Session title should be title-cased and evocative, not mechanical. Example: "Cat's Footfall & The Silent Sync" not "easter-egg-cat-modal-sync-indicator"
-- Emoji usage: wolf 🐺, rune ᚠ, chain ⛓, cat 🐾, sound 🔊 — use sparingly and only where thematically appropriate
+- Always include `.back-nav` CSS and the `<nav class="back-nav">` block at the top of `.page` — it links back to `sessions/`
+- Session title should be title-cased and evocative, not mechanical. Example: "The Silent Sync" not "sync-indicator-refactor"
+- Use emoji sparingly and only where contextually appropriate
 
 ---
 
@@ -268,7 +265,7 @@ Create it now using this template:
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ᛟ Session Archive · Fenrir Ledger</title>
+  <title>Session Archive</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@400;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,600;1,8..60,300;1,8..60,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -324,21 +321,16 @@ Create it now using this template:
 <body>
 <div class="page">
   <header class="session-header">
-    <span class="header-runes">ᛟ ᚠ ᛖ ᚾ ᚱ ᛁ ᚱ ᛊ</span>
     <h1 class="session-title">Session Archive</h1>
-    <p class="session-subtitle">Fenrir Ledger · Chronicle of the Pack</p>
-    <div class="session-meta">
-      <span>THE WOLF REMEMBERS EVERYTHING</span>
-    </div>
+    <p class="session-subtitle">Session Archive</p>
   </header>
 
   <div class="index-grid" id="sessions">
-    <!-- session cards injected here by export-wolf skill -->
+    <!-- session cards injected here by brandify-session skill -->
   </div>
 
   <footer class="session-footer">
-    <p class="footer-cipher">ᚠ ᛖ ᚾ ᚱ ᛁ ᚱ</p>
-    <p class="footer-text">Fenrir Ledger Session Archive</p>
+    <p class="footer-text">Session Archive</p>
   </footer>
 </div>
 </body>
@@ -350,7 +342,7 @@ Create it now using this template:
 Insert a new `.session-card` `<a>` element inside `<div id="sessions">`, **before any existing entries** (most recent first):
 
 ```html
-<a class="session-card" href="https://fenrir-ledger.vercel.app/sessions/{{NAME}}.html">
+<a class="session-card" href="sessions/{{NAME}}.html">
   <span class="card-rune">{{PRIMARY_RUNE}}</span>
   <p class="card-title">{{SESSION_TITLE}}</p>
   <p class="card-meta">{{DATE}} · {{TOTAL_ACTS}} acts · {{TOTAL_FILES}} files</p>
@@ -360,7 +352,7 @@ Insert a new `.session-card` `<a>` element inside `<div id="sessions">`, **befor
 
 Where:
 - `{{PRIMARY_RUNE}}` — the rune that best represents the whole session
-- `{{ONE_SENTENCE_SUMMARY}}` — a single evocative sentence (wolf-voice, present tense) describing what was built
+- `{{ONE_SENTENCE_SUMMARY}}` — a single evocative sentence in present tense describing what was built
 
 ---
 
@@ -385,4 +377,4 @@ Report:
 
 - Read `sessions/wireframes-modals.html` in full before generating HTML — use its exact CSS, do not rewrite or simplify the styles
 - The HTML output should be a **complete document** — not a fragment, not a template. All CSS inline in `<style>`, all content rendered, fully viewable as a static file
-- Preserve the wolf's voice throughout: ancient, unhurried, knowing. Captions and labels should feel like rune inscriptions, not UI copy
+- Keep the prose quality high: captions and labels should feel purposeful, not mechanical

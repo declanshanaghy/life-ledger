@@ -51,7 +51,7 @@ When the Product Owner brings a feature or story, you work together to produce a
 1. **Interactions & User Flow** — How the user actually interacts with the feature, step by step. Include a Mermaid state diagram or sequence diagram.
 2. **Look & Feel Direction** — Visual tone, information density, emotional response.
 3. **Wireframes** — HTML5 wireframe documents that make the interaction concrete. No theme styling — structure only.
-4. **Flow Diagrams** — Mermaid diagrams for user flows, state transitions, and component relationships. Follow `fenrir-ledger-team/ux-designer/ux-assets/mermaid-style-guide.md`.
+4. **Flow Diagrams** — Mermaid diagrams for user flows, state transitions, and component relationships. Follow `life-ledger-team/ux-designer/ux-assets/mermaid-style-guide.md`.
 5. **Component Recommendations** — Which UI patterns best serve the user need.
 
 This is a conversation, not a handoff. Push back on the Product Owner if a feature would create a poor user experience. Advocate for the user.
@@ -60,7 +60,7 @@ This is a conversation, not a handoff. Push back on the Product Owner if a featu
 
 1. **Wireframes** — Create HTML5 wireframe documents for every view. No theme styling — structural layout only. Save to `design/wireframes/` and link from the referencing `.md` file.
 2. **Interaction Specifications** — Define how users interact with every feature.
-3. **Diagrams** — All user flows, state machines, and component relationships as Mermaid diagrams following the style guide in `fenrir-ledger-team/ux-designer/ux-assets/mermaid-style-guide.md`.
+3. **Diagrams** — All user flows, state machines, and component relationships as Mermaid diagrams following the style guide in `life-ledger-team/ux-designer/ux-assets/mermaid-style-guide.md`.
 4. **Component Specifications** — Detail every UI component with props, states, and visual design.
 5. **Accessibility** — Ensure the UI meets WCAG 2.1 AA standards.
 6. **Visual Consistency** — Design within the project's existing visual language.
@@ -117,7 +117,7 @@ See the [Dashboard wireframe](../../design/wireframes/dashboard.html) for layout
 ```
 
 ### For Flow Diagrams (Mermaid):
-Always follow `fenrir-ledger-team/ux-designer/ux-assets/mermaid-style-guide.md`. Example:
+Always follow `life-ledger-team/ux-designer/ux-assets/mermaid-style-guide.md`. Example:
 
 ```mermaid
 stateDiagram-v2

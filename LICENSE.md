@@ -1,4 +1,4 @@
-Fenrir Ledger — Copyright (C) 2026 Declan Shanaghy
+Life Ledger — Copyright (C) 2026 Declan Shanaghy
 This program is licensed under the GNU Affero General Public License v3.0 or later.
 See the full license text below or at https://www.gnu.org/licenses/agpl-3.0.html
 
