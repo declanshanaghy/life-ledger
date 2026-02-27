@@ -13,14 +13,15 @@
 4. [Functional Requirements](#4-functional-requirements-moscow)
 5. [Onboarding & Account Linking](#5-onboarding--account-linking)
 6. [Data Freshness & Sync Contract](#6-data-freshness--sync-contract)
-7. [Reminder Engine](#7-reminder-engine)
-8. [Insurance Document Handling](#8-insurance-document-handling)
-9. [Joint Accounts & Shared View](#9-joint-accounts--shared-view)
-10. [Freemium Model](#10-freemium-model)
-11. [Regulatory & Compliance](#11-regulatory--compliance)
-12. [Out-of-Scope — v1](#12-out-of-scope--v1)
-13. [Success Metrics](#13-success-metrics--analytics)
-14. [Risk Assessment](#14-risk-assessment--mitigation)
+7. [Cash Flow Aggregation & Data Privacy](#7-cash-flow-aggregation--data-privacy)
+8. [Reminder Engine](#8-reminder-engine)
+9. [Financial Document Handling](#9-financial-document-handling)
+10. [Joint Accounts & Shared View](#10-joint-accounts--shared-view)
+11. [Freemium Model](#11-freemium-model)
+12. [Regulatory & Compliance](#12-regulatory--compliance)
+13. [Out-of-Scope — v1](#13-out-of-scope--v1)
+14. [Success Metrics](#14-success-metrics--analytics)
+15. [Risk Assessment](#15-risk-assessment--mitigation)
 
 ---
 
@@ -28,7 +29,7 @@
 
 ### Vision
 
-LifeLedger is a comprehensive financial command center designed to consolidate investments, insurances, and daily cash flow into a single automated dashboard, empowering families and individuals with proactive financial health guidance.
+LifeLedger is a comprehensive financial command center designed to consolidate investments, insurance, and daily cash flow into a single automated dashboard, empowering families and individuals with proactive financial health guidance.
 
 ### Success Definition
 
@@ -45,7 +46,7 @@ LifeLedger is a comprehensive financial command center designed to consolidate i
 | Business Goal | Rapid user growth through a freemium model with a clear paid upgrade path |
 | Market Opportunity | Bridges the gap between spending trackers and investment platforms by including insurance and protection products |
 | Resource Plan | Lean 6-month development cycle using a small, cross-functional agile team |
-| Launch Geography | UK-first. EU and US expansion in subsequent releases. All product decisions must be compatible with a UK-first scope. |
+| Launch Geography | US-first via Plaid. UK and EU coverage available from launch via Salt Edge. All product decisions must support multi-region operation from day one. |
 
 ---
 
@@ -57,7 +58,7 @@ Managing personal net worth today requires jumping between **5–10 separate app
 
 | Symptom | Impact |
 |---------|--------|
-| **Hidden Costs** | Missing insurance renewals or car tax deadlines leads to fines |
+| **Hidden Costs** | Missing insurance renewals or vehicle compliance deadlines leads to fines |
 | **Inefficiency** | No holistic view of incomings vs. outgoings across platforms |
 | **Stagnant Assets** | Idle cash sits uninvested rather than redirected to high-yield options |
 
@@ -65,7 +66,7 @@ Managing personal net worth today requires jumping between **5–10 separate app
 
 With the rise of Open Banking and AI, there is a significant competitive gap for a **Life Management** tool that doesn't just track data — it anticipates needs:
 
-> *"Your car tax is due in 14 days. Your current cash balance can cover this."*
+> *"Your vehicle registration is due in 14 days. Your current cash balance can cover this."*
 
 ---
 
@@ -83,11 +84,12 @@ With the rise of Open Banking and AI, there is a significant competitive gap for
 
 | Theme | Story |
 |-------|-------|
-| **Consolidation** | As a user, I want to link all my financial accounts via Open Banking so that I can see my true net worth in one place. |
-| **Proactive Alerts** | As a car owner, I want to be alerted when my tax or insurance is expiring so that I avoid fines. |
+| **Consolidation** | As a user, I want to link all my financial accounts so that I can see my true net worth in one place. |
+| **Proactive Alerts** | As a vehicle owner, I want to be alerted when my registration, roadworthiness certificate, or insurance is expiring so that I avoid fines. |
 | **Smart Allocation** | As an investor, I want AI-driven suggestions on where to put surplus cash so that my money works harder. |
 | **Shared View** | As one half of a couple, I want to share a household view with my partner while keeping my personal accounts private. |
 | **Manual Override** | As a user, I want to manually enter dates and amounts when automated data is unavailable so that my ledger is always complete. |
+| **Privacy Confidence** | As a user, I want to know that my individual transaction details are never shared with advertisers or third-party analytics services so that I trust the product with my financial data. |
 
 ---
 
@@ -97,41 +99,41 @@ With the rise of Open Banking and AI, there is a significant competitive gap for
 
 | Feature | Description |
 |---------|-------------|
-| **Secure Account Linking** | Connection to UK banks and brokers via Salt Edge (Open Banking). Plaid included as secondary aggregator for users with US-held accounts. |
-| **Automated Ledger** | Categorised view of income vs. expenses, updated on each sync cycle |
+| **Secure Account Linking** | Connection to banks and brokers via Plaid (primary aggregator, US/Canada/EU coverage) and Salt Edge (secondary aggregator, UK/EU Open Banking coverage). Users see a single unified linking experience regardless of which aggregator serves their institution. |
+| **Automated Ledger** | Categorised view of income vs. expenses, derived from aggregated cash flow statistics where available; raw transaction access used only as fallback (see Section 7) |
 | **Net Worth Dashboard** | Single-screen snapshot of total assets and liabilities across all linked accounts |
-| **Reminder Engine** | Push and email notifications for vehicle tax, MOT, and insurance policy renewals |
+| **Reminder Engine** | Push and email notifications for vehicle registration renewals, roadworthiness inspections (e.g. MOT in the UK/Ireland, smog check in North America), and insurance policy renewals |
 | **Manual Entry** | User can manually add any account, balance, date, or document that cannot be automated |
-| **GDPR Consent Flows** | Explicit consent capture at account creation; data deletion on request within 30 days |
-| **Encryption at Rest and in Transit** | AES-256 encryption for all stored user data; TLS 1.2+ for all data in transit |
+| **GDPR / Privacy Consent Flows** | Explicit consent capture at account creation; data deletion on request within 30 days |
+| **Encryption at Rest and in Transit** | AES-256 encryption for all stored user data with encryption keys owned and managed exclusively by LifeLedger — not delegated to any third-party SaaS provider. TLS 1.2+ for all data in transit. |
 
 ### Should Have
 
 | Feature | Description |
 |---------|-------------|
-| **Insurance Document OCR** | Scan or photograph physical and digital insurance documents to extract policy number, provider, and expiry date. Manual correction flow required for every OCR result. |
+| **Financial Document OCR** | Scan or photograph any financial account statement, policy document, or certificate (e.g. insurance policies, investment statements, loan agreements) to extract account details, policy numbers, provider, and expiry dates. Manual correction flow required for every OCR result. |
 | **Joint Accounts / Shared View** | Invitation-based household view allowing partners to share selected accounts and goals |
 | **AI Financial Insights** | Plain-language summaries of spending patterns and surplus cash opportunities |
-| **Re-authentication Prompts** | Clear in-app prompts when Open Banking consent windows expire, with one-tap renewal |
+| **Re-authentication Prompts** | Clear in-app prompts when account access consent windows expire, with one-tap renewal |
 
 ### Could Have
 
 | Feature | Description |
 |---------|-------------|
-| **Brokerage Integration** | Read-only connection to investment platforms (Hargreaves Lansdown, Freetrade, Trading 212) for portfolio visibility |
+| **Brokerage Integration** | Read-only connection to investment platforms (e.g. Hargreaves Lansdown, Fidelity, Robinhood) for portfolio visibility |
 | **Subscription Tracker** | Auto-detected recurring charges with one-tap cancellation guidance |
 | **Savings Goal Tracker** | Named savings pots mapped to real accounts with progress visualisation |
+| **Bring Your Own Key (BYOK)** | Sophisticated users can upload their own public key to be used for encryption at rest, replacing LifeLedger-managed keys for their data |
 
 ### Won't Have (v1)
 
 | Feature | Rationale |
 |---------|-----------|
-| **Payment Initiation** | Requires PIS licence; out of scope until v2 |
+| **Payment Initiation** | Requires separate regulatory authorisation (e.g. FCA PIS licence in the UK); out of scope until v2 |
 | **Tax Return Filing** | Specialist regulated territory; deferred |
 | **Crypto Wallet Linking** | API landscape fragmented and compliance risk high; deferred |
-| **Pension / SIPP Aggregation** | Separate pension aggregator APIs needed; deferred |
-| **US or EU Market Features** | UK-first scope; regional expansion post-launch |
-| **In-App Chat / Support** | Human support is out of scope; FAQ and email support only |
+| **Pension / Retirement Account Aggregation** | Specialist aggregator APIs (e.g. Origo in the UK) require separate commercial contracts; deferred |
+| **In-App Chat / Support** | Human support out of scope; FAQ and email support only |
 
 ---
 
@@ -139,14 +141,15 @@ With the rise of Open Banking and AI, there is a significant competitive gap for
 
 ### Regional Scope and API Availability
 
-| Region | Status | Aggregator |
-|--------|--------|------------|
-| United Kingdom | Supported at launch — broad bank coverage via Open Banking mandate | Salt Edge (primary) |
-| Republic of Ireland | Partial — major banks covered, credit unions not yet available | Salt Edge |
-| European Union | Deferred to v2. PSD2 coverage exists but requires per-country consent UX variation | Salt Edge (v2) |
-| United States | Deferred to v2. Plaid provides strong coverage but requires separate compliance work | Plaid (v2) |
+| Region | Status | Primary Aggregator |
+|--------|--------|--------------------|
+| United States | Supported at launch — broad bank and brokerage coverage | Plaid |
+| Canada | Supported at launch — major banks covered | Plaid |
+| United Kingdom | Supported at launch — broad coverage via Open Banking mandate | Salt Edge |
+| Republic of Ireland | Partial at launch — major banks covered, credit unions limited | Salt Edge |
+| European Union | Partial at launch — PSD2 coverage varies by country; per-country consent UX variation required | Salt Edge |
 
-Coverage gaps are a known constraint: not every bank will be connectable at launch. Users must always be able to add accounts manually as a fallback.
+Coverage gaps are a known constraint: not every institution will be connectable at launch. Users must always be able to add accounts manually as a fallback. The institution search UI filters to only show institutions confirmed available in the user's detected region.
 
 ### The Account Linking User Experience
 
@@ -154,11 +157,11 @@ The OAuth / Open Banking consent flow is a multi-step process that the product m
 
 | Step | What Happens | User Experience Requirement |
 |------|-------------|------------------------------|
-| 1. Select institution | User searches and selects their bank from a list | The list must show only banks confirmed as available in the user's region |
-| 2. Redirect to bank | User is sent to their bank's own login screen | LifeLedger must clearly tell users they are leaving the app and going to their bank |
+| 1. Select institution | User searches and selects their bank from a list | The list must show only institutions confirmed as available in the user's region |
+| 2. Redirect to institution | User is sent to their bank's own login screen | LifeLedger must clearly tell users they are leaving the app and going to their bank |
 | 3. Bank authentication | User logs in and explicitly approves sharing specific data | The permission screen is controlled by the bank, not by LifeLedger |
 | 4. Return and confirmation | User is returned to LifeLedger with the connection confirmed | LifeLedger must confirm which accounts and data types were successfully connected |
-| 5. Re-authentication | UK Open Banking consent windows are 90 days maximum | The app must notify users 7 days before expiry and make renewal a single tap |
+| 5. Re-authentication | Consent windows vary by region and aggregator (90 days under UK Open Banking rules; varies in US) | The app must notify users 7 days before expiry and make renewal a single tap |
 
 ### Onboarding Flow Requirements
 
@@ -167,7 +170,7 @@ The OAuth / Open Banking consent flow is a multi-step process that the product m
 | **Minimum viable onboarding** | A user must be able to complete onboarding with zero linked accounts (manual-only mode) |
 | **Progressive linking** | Accounts can be added at any time, not only during initial setup |
 | **Failure handling** | If a bank connection fails or is declined, the user receives a clear explanation and is offered the manual entry path |
-| **No third-party credential storage** | LifeLedger never stores the user's bank username or password. All authentication is handled by the bank via OAuth |
+| **No third-party credential storage** | LifeLedger never stores the user's bank username or password. All authentication is handled by the institution via OAuth |
 | **Connection status** | Dashboard must show the last-synced timestamp and connection health for every linked account |
 
 ---
@@ -180,8 +183,8 @@ LifeLedger is a **read-only view** of financial data, not a real-time payment sy
 
 | Data Type | Realistic Refresh Cadence | User-Facing Promise |
 |-----------|--------------------------|---------------------|
-| Current account balance | Up to 4–12 hours, depending on the bank | "Updated within the last 12 hours" |
-| Transaction history | Up to 24 hours | "Transactions from the last 24 hours may not appear" |
+| Current account balance | Up to 4–12 hours, depending on the institution | "Updated within the last 12 hours" |
+| Cash flow summary (income vs. expenses) | Up to 24 hours | "Cash flow figures from the last 24 hours may not appear" |
 | Investment portfolio value | Daily close price for most providers | "Reflects yesterday's closing prices" |
 | Insurance / vehicle dates | User-entered or OCR-extracted; static until changed | "Last updated [date]" shown on each entry |
 
@@ -189,10 +192,10 @@ LifeLedger is a **read-only view** of financial data, not a real-time payment sy
 
 | Scenario | Product Behaviour |
 |----------|-------------------|
-| Bank connection healthy | Show balance with last-sync timestamp |
+| Connection healthy | Show balance with last-sync timestamp |
 | Feed stale (>24 hours, connection still active) | Show last known balance with a visible stale indicator. Do not hide or zero out the balance. |
 | Connection broken (consent expired or revoked) | Show a prominent reconnect prompt. Display last known balance labelled "Last known — reconnect to update." |
-| Bank API unavailable (outage) | Show last known balance with an outage notice. No alerts or net worth changes triggered during an outage. |
+| Institution API unavailable (outage) | Show last known balance with an outage notice. No alerts or net worth changes triggered during a known outage. |
 
 ### Manual Override
 
@@ -200,27 +203,58 @@ When automated data is unavailable or incorrect, users can manually override any
 
 ---
 
-## 7. Reminder Engine
+## 7. Cash Flow Aggregation & Data Privacy
+
+### The Privacy Commitment
+
+Users are understandably concerned that a financial app can read every transaction in detail. LifeLedger makes the following commitment, visible to users in the product:
+
+> **"LifeLedger does not share your individual transaction details with advertisers, data brokers, or third-party analytics services. Where your bank supports it, we use aggregated statistics — not your raw transactions — to calculate your income and spending summaries."**
+
+This commitment is not just a marketing claim. It is a product requirement that shapes how data is fetched and processed (see requirements below).
+
+### Aggregated Statistics — Preferred Approach
+
+Both Plaid and Salt Edge expose aggregated cash flow statistics endpoints in addition to raw transaction feeds. These endpoints return pre-computed summaries (total income, total expenses, spending by category, balance trends) without requiring the application to receive or store individual transaction records.
+
+| Aggregator | Aggregated Endpoint Availability | Notes |
+|------------|----------------------------------|-------|
+| Plaid | Available via Plaid Check (Base Report, Cash Flow Updates, Network Insights) | Designed for income verification and cash flow analysis; returns attributes not raw transactions |
+| Salt Edge | Available via Data Enrichment reports (balance, income, expense, expense_categories, income_categories, inbound_transfers, outbound_transfers) | Report-based model; covers the same summary data needed for the Automated Ledger |
+
+### Product Requirements for Data Minimisation
+
+| Requirement | Detail |
+|-------------|--------|
+| **Prefer aggregated endpoints** | The Automated Ledger must be built against aggregated statistics endpoints wherever the aggregator supports them for a given institution. Raw transaction access is the fallback only. |
+| **No raw transactions to third-party analytics** | Where raw transaction data must be fetched (e.g. for subscription detection on institutions without aggregated endpoints), that data is categorised on LifeLedger's own infrastructure. It is never forwarded to third-party analytics, advertising, or data enrichment services. |
+| **Subscription detection from transactions** | The Subscription Tracker feature (Could Have) requires raw transaction access to detect recurring charges. This must be performed server-side within LifeLedger's own environment. The results (subscription name, amount, frequency) are what get stored and shown to the user — not the raw transaction records. |
+| **Transparency in UI** | For each linked account, the UI must indicate whether that account is connected via aggregated statistics or raw transaction access, so users understand what data is being fetched. |
+| **No behavioural profiling for advertising** | LifeLedger will not use transaction or spending data to build advertising profiles or sell data segments. This must be reflected in the privacy policy. |
+
+---
+
+## 8. Reminder Engine
 
 ### What Events the Reminder Engine Covers
 
 | Event Type | Source of Date | Data Entry Method |
 |------------|---------------|-------------------|
-| Vehicle tax (VED) renewal | UK DVLA public API (lookup by registration number) | Automated — user enters reg number; system fetches due date |
-| MOT expiry | UK DVLA public API (lookup by registration number) | Automated — user enters reg number; system fetches due date |
-| Car insurance renewal | OCR extraction from policy document, or manual entry | Semi-automated with mandatory manual confirmation |
-| Home insurance renewal | OCR extraction or manual entry | Semi-automated with mandatory manual confirmation |
-| Life / income protection renewal | Manual entry only | Manual — no reliable automated source in v1 |
+| Vehicle registration renewal (e.g. VED / vehicle excise duty in the UK, registration sticker renewal in North America) | Government vehicle records API where available (e.g. DVLA VES API in the UK); manual entry for other regions | Automated for supported regions — user enters vehicle registration number; system fetches due date. Manual entry for unsupported regions. |
+| Roadworthiness inspection (e.g. MOT in the UK/Ireland, smog check / emissions test in North America, TUV in Germany) | Government vehicle records API where available (e.g. DVLA VES API in the UK); manual entry for other regions | Automated for supported regions; manual entry for others |
+| Vehicle insurance renewal | OCR extraction from policy document, or manual entry | Semi-automated with mandatory manual confirmation |
+| Home / property insurance renewal | OCR extraction or manual entry | Semi-automated with mandatory manual confirmation |
+| Life / income protection policy renewal | Manual entry only | Manual — no reliable automated source in v1 |
 | Subscription renewals | Auto-detected from transaction history | Automated — surfaced as suggestion; user confirms |
 
-### DVLA API Availability
+### Government Vehicle Records APIs
 
-The DVLA provides a public Vehicle Enquiry Service (VES) API that returns MOT expiry and vehicle tax due dates for any UK-registered vehicle. This is free to access with an API key, covers all UK-registered vehicles, and is the primary automated data source for the Reminder Engine. This removes the dependency on user memory for these dates.
+Where a government vehicle records API is available in the user's region, LifeLedger uses it to fetch roadworthiness and registration due dates automatically. The DVLA Vehicle Enquiry Service (VES) API is the confirmed source for UK-registered vehicles. Other regions require manual entry in v1.
 
-Key constraints:
-- The DVLA API covers UK-registered vehicles only. Non-UK vehicles require manual entry.
+Key constraints applicable to all government vehicle records APIs:
+- Coverage is limited to vehicles registered in the supported jurisdiction. Vehicles from other countries require manual entry.
 - The API returns the due date; it does not send proactive notifications. LifeLedger's own scheduler drives all notification timing.
-- Northern Ireland vehicles are included in the DVLA VES API.
+- If the API is unavailable, no reminder is set until the user manually confirms the date.
 
 ### Reminder Notification Rules
 
@@ -234,22 +268,33 @@ Key constraints:
 
 ---
 
-## 8. Insurance Document Handling
+## 9. Financial Document Handling
+
+### Scope
+
+Financial Document OCR covers any document that establishes a financial relationship, obligation, or date-critical event. This includes but is not limited to:
+
+- Insurance policies (vehicle, home, life, travel, income protection)
+- Investment account statements
+- Loan agreements and mortgage offer letters
+- Certificates of coverage or policy schedules
+
+The feature is not limited to insurance. Any document a user wants to track in LifeLedger can be uploaded for OCR extraction.
 
 ### Priority Reassessment
 
-OCR of insurance documents is listed as "Should Have" in the MoSCoW table. However, without it, the Reminder Engine can only cover vehicle tax and MOT automatically. Insurance renewal alerts — which are a core user value proposition — depend on OCR or manual entry being reliable.
+Financial Document OCR is listed as "Should Have" in the MoSCoW table. However, without it, the Reminder Engine can only cover vehicle compliance dates automatically. Insurance renewal alerts — a core user value proposition — depend on OCR or manual entry being reliable.
 
-The decision: **OCR is elevated to a core workflow, but it must always be paired with a mandatory user-confirmation step.** The product never acts on an OCR-extracted date without the user reviewing and confirming it. This removes the risk of incorrect reminders caused by OCR errors, while still saving users the effort of typing out policy details.
+The decision: **OCR is elevated to a core workflow, but it must always be paired with a mandatory user-confirmation step.** The product never acts on an OCR-extracted date without the user reviewing and confirming it. This removes the risk of incorrect reminders caused by OCR errors, while still saving users the effort of typing out document details.
 
-### Insurance Document OCR User Flow
+### Financial Document OCR User Flow
 
 | Step | What Happens | Product Requirement |
 |------|-------------|---------------------|
 | 1. User uploads or photographs document | PDF upload or in-app camera capture | Both PDF and image (JPEG/PNG) accepted |
-| 2. OCR extraction | System attempts to extract: provider name, policy number, cover type, start date, expiry date | Partial extraction is acceptable; blank fields presented to user for manual completion |
+| 2. OCR extraction | System attempts to extract: provider name, policy or account number, document type, start date, expiry date | Partial extraction is acceptable; blank fields presented to user for manual completion |
 | 3. Confirmation screen | User reviews all extracted fields before saving | Every field is editable. No field is saved without user seeing it. |
-| 4. Saved record | Data stored against the user's policy record | Displayed as "Confirmed [date]" to show user reviewed it |
+| 4. Saved record | Data stored against the user's document record | Displayed as "Confirmed [date]" to show user reviewed it |
 
 ### OCR Failure Handling
 
@@ -261,11 +306,11 @@ The decision: **OCR is elevated to a core workflow, but it must always be paired
 
 ### Document Storage
 
-Uploaded policy documents are stored encrypted and associated with the user's account. Users can delete individual documents at any time. Document storage is a paid-tier feature (see Freemium Model).
+Uploaded documents are stored encrypted and associated with the user's account. Users can delete individual documents at any time. Document storage is a paid-tier feature (see Freemium Model).
 
 ---
 
-## 9. Joint Accounts & Shared View
+## 10. Joint Accounts & Shared View
 
 ### Sharing Model
 
@@ -283,11 +328,11 @@ Joint / shared view is invitation-based. There is no concept of automatic accoun
 | Data | Shared in Household View | Always Private |
 |------|--------------------------|---------------|
 | Account name and balance | If user enables sharing for that account | |
-| Transaction history | If user enables sharing for that account | |
+| Cash flow summary | If user enables sharing for that account | |
 | Net worth total | Optional — user chooses whether to include private accounts in household net worth | |
 | Personal documents (insurance, etc.) | Only if user explicitly shares | |
 | Login credentials / bank passwords | Never | Always private |
-| Personal profile (email, phone, DOB) | Never | Always private |
+| Personal profile (email, phone, date of birth) | Never | Always private |
 
 ### Invitation Flow
 
@@ -311,7 +356,7 @@ Either user can leave the household at any time. On departure, all shared access
 
 ---
 
-## 10. Freemium Model
+## 11. Freemium Model
 
 ### Principle
 
@@ -324,23 +369,23 @@ The free tier must be genuinely useful. The upgrade trigger is value realised, n
 | Linked bank accounts | Up to 2 |
 | Manual accounts | Unlimited |
 | Net worth dashboard | Included |
-| Automated Ledger (transaction view) | Included |
-| Reminder Engine (vehicle tax, MOT) | Included |
-| Insurance reminders (manual entry only) | Included |
+| Automated Ledger (cash flow summary view) | Included |
+| Reminder Engine (vehicle registration, roadworthiness inspection) | Included |
+| Policy / insurance reminders (manual entry only) | Included |
 | Push and email notifications | Included |
-| GDPR data export | Included |
+| Privacy data export (GDPR / CCPA) | Included |
 
 ### Paid Tier (LifeLedger Plus)
 
 | Feature | Paid Tier Only | Rationale |
 |---------|---------------|-----------|
 | Linked bank accounts | Unlimited (vs. 2 on free) | Each connection has aggregator API cost |
-| Insurance Document OCR | Paid | LLM/OCR processing cost per document |
+| Financial Document OCR | Paid | LLM/OCR processing cost per document |
 | AI Financial Insights | Paid | LLM API cost per query |
-| Document storage (policy documents) | Paid | Storage cost; high security overhead |
+| Document storage (uploaded policy and account documents) | Paid | Storage cost; high security overhead |
 | Joint / Shared Household View | Paid | Adds complexity and support cost |
 | Brokerage / investment account linking | Paid | Specialist aggregator cost |
-| Data export (full history) | Paid | Storage and compute cost |
+| Data export (full transaction history) | Paid | Storage and compute cost |
 
 ### Upgrade Trigger Points
 
@@ -349,32 +394,34 @@ The product surfaces upgrade prompts at natural friction points, not by blocking
 | Trigger | Prompt |
 |---------|--------|
 | User attempts to link a 3rd bank account | "You've reached the free limit. Upgrade to link unlimited accounts." |
-| User attempts to upload an insurance document | "Document scanning is a Plus feature. Upgrade or enter details manually." |
+| User attempts to upload a financial document | "Document scanning is a Plus feature. Upgrade or enter details manually." |
 | User views AI Insights teaser | "Unlock personalised financial insights with LifeLedger Plus." |
 
 ---
 
-## 11. Regulatory & Compliance
+## 12. Regulatory & Compliance
 
-### GDPR
+### GDPR / CCPA Privacy Rights
+
+LifeLedger operates under GDPR for European and UK users, and CCPA for California users. The same privacy rights are extended to all users globally as a baseline.
 
 | Requirement | Product Behaviour |
 |-------------|-------------------|
 | **Lawful basis** | Consent is the lawful basis for all data processing. Users explicitly consent at registration. |
 | **Consent record** | The date, version of terms, and IP address of consent is stored for every user. |
-| **Right of access** | Users can download all their data (profile, accounts, transactions, documents) from the app within 30 days of request. This is included in the free tier. |
+| **Right of access** | Users can download all their data (profile, accounts, cash flow summaries, documents) from the app within 30 days of request. Included in the free tier. |
 | **Right to erasure** | On account deletion, all personal data is purged within 30 days. Aggregated, anonymised analytics data that cannot be re-identified is exempt. |
-| **Data minimisation** | LifeLedger stores only what is necessary. Full transaction history is stored for up to 13 months (one full financial year plus one month). Older transactions are deleted unless the user has paid tier storage. |
-| **Data residency** | All UK user data is stored on UK or EEA-based infrastructure. No user data is routed through US-based services without explicit consent and Standard Contractual Clauses in place. |
+| **Data minimisation** | LifeLedger stores only what is necessary. Cash flow history is stored for up to 13 months on the free tier. Older data is deleted unless the user has paid tier storage. |
+| **Data residency** | User data is stored in infrastructure that matches the user's region. US users: US-based infrastructure. UK/EU users: UK or EEA-based infrastructure. No cross-region data routing without explicit consent and applicable legal agreements (e.g. Standard Contractual Clauses). |
 
-### Open Banking Authorisation Windows
+### Account Access Consent Windows
 
 | Constraint | Detail |
 |-----------|--------|
-| **90-day consent window** | Under UK Open Banking rules, user consent for account data access expires every 90 days. LifeLedger must re-request consent within this window. |
+| **Consent window duration** | Varies by region and aggregator. UK Open Banking: 90 days maximum. Plaid (US): typically 90 days, varies by institution. |
 | **7-day pre-expiry alert** | Users receive an in-app notification and email 7 days before a consent window expires. |
 | **Expired consent behaviour** | When consent expires, data sync stops. The last known balance is displayed with a clear label and a one-tap "Renew access" button. |
-| **User-initiated revocation** | Users can revoke Open Banking consent at any time from within the app or directly via their bank. LifeLedger must support this and immediately stop syncing revoked accounts. |
+| **User-initiated revocation** | Users can revoke account access consent at any time from within the app or directly via their bank. LifeLedger must support this and immediately stop syncing revoked accounts. |
 
 ### Financial Promotion Compliance
 
@@ -390,36 +437,34 @@ LifeLedger is not a regulated financial adviser. The product must not present AI
 
 | Data Type | Retention Period |
 |-----------|-----------------|
-| Transaction history | 13 months on free tier; unlimited on paid tier |
-| Policy documents (uploaded) | Duration of account; deleted on account closure |
+| Cash flow history | 13 months on free tier; unlimited on paid tier |
+| Uploaded documents | Duration of account; deleted on account closure |
 | Notification logs | 12 months |
 | Consent records | 7 years (legal obligation) |
 | Account access logs | 2 years |
 
 ---
 
-## 12. Out-of-Scope — v1
+## 13. Out-of-Scope — v1
 
 The following are explicitly deferred. These are not oversights — they are deliberate scope boundaries to protect the 6-month delivery target.
 
 | Item | Reason for Deferral |
 |------|---------------------|
-| **Payment Initiation (PIS)** | Requires separate FCA authorisation. Deferred to v2. |
-| **US and EU market features** | UK-first launch. Regional UX variation, compliance, and aggregator contracts deferred. |
-| **Pension and SIPP aggregation** | Pension aggregator APIs (e.g. Origo) require separate commercial contracts. Deferred. |
-| **Crypto wallet linking** | Compliance landscape too volatile in v1 timeframe. Deferred. |
-| **Tax return preparation or filing** | Requires HMRC authorisation. Out of scope. |
-| **In-app messaging or live support** | Email support only in v1. |
-| **More than 2 household members** | Complexity of multi-party consent and access control deferred. |
-| **Shared household goals** | Joint savings goals require payment rails. Deferred. |
-| **Business / company accounts** | Personal accounts only in v1. |
-| **SMS notifications** | Push and email sufficient for v1. SMS cost and opt-in compliance deferred. |
-| **Shared household goals** | Requires payment initiation to be meaningful. Deferred to v2. |
-| **Third-party data selling or enrichment** | Not part of the business model. Explicitly out of scope. |
+| **Payment Initiation** | Requires separate regulatory authorisation (e.g. FCA PIS licence in the UK). Deferred to v2. |
+| **Pension / Retirement Account Aggregation** | Specialist aggregator APIs (e.g. Origo in the UK) require separate commercial contracts. Deferred. |
+| **Crypto Wallet Linking** | Compliance landscape too volatile in v1 timeframe. Deferred. |
+| **Tax Return Preparation or Filing** | Requires jurisdiction-specific regulatory authorisation. Out of scope. |
+| **In-App Messaging or Live Support** | Email support only in v1. |
+| **More Than 2 Household Members** | Complexity of multi-party consent and access control deferred. |
+| **Shared Household Goals** | Joint savings goals require payment rails. Deferred to v2. |
+| **Business / Company Accounts** | Personal accounts only in v1. |
+| **SMS Notifications** | Push and email sufficient for v1. SMS cost and opt-in compliance deferred. |
+| **Third-Party Data Selling or Enrichment** | Not part of the business model. Explicitly out of scope. |
 
 ---
 
-## 13. Success Metrics & Analytics
+## 14. Success Metrics & Analytics
 
 | Metric | Description | Target |
 |--------|-------------|--------|
@@ -430,21 +475,24 @@ The following are explicitly deferred. These are not oversights — they are del
 | **OCR Confirmation Rate** | % of OCR extractions where user confirms without editing any field | Baseline in v1; target 70%+ in v2 |
 | **Free-to-Paid Conversion** | % of free users who upgrade within 90 days | Baseline in v1; target defined post-launch |
 | **Feature Adoption — Reminders** | % of users with at least one active reminder set | >60% within 30 days |
-| **Feature Adoption — OCR** | % of paid users who upload at least one insurance document | >40% within 60 days |
-| **Consent Renewal Rate** | % of users who renew Open Banking consent before it expires | >80% |
+| **Feature Adoption — Document OCR** | % of paid users who upload at least one financial document | >40% within 60 days |
+| **Consent Renewal Rate** | % of users who renew account access consent before it expires | >80% |
+| **Aggregated Stats Coverage** | % of linked accounts served via aggregated statistics endpoints (vs. raw transaction fallback) | Baseline in v1; maximise in v2 |
 
 ---
 
-## 14. Risk Assessment & Mitigation
+## 15. Risk Assessment & Mitigation
 
 | Risk | Impact | Mitigation |
 |------|--------|------------|
-| **Data Breach** | Critical | Regular third-party penetration testing; encryption at rest and in transit; zero-knowledge architecture for credentials |
-| **Open Banking API Instability** | High | Graceful degradation to last known data; clear user-facing status indicators; no alerts triggered during known outages |
+| **Data Breach** | Critical | Regular third-party penetration testing; AES-256 encryption at rest with LifeLedger-managed keys; TLS 1.2+ in transit; zero-knowledge architecture for credentials |
+| **Account Access API Instability** | High | Graceful degradation to last known data; clear user-facing status indicators; no alerts triggered during known outages |
 | **OCR Accuracy Failures** | High | Mandatory user confirmation before any OCR data is saved; manual entry always available as fallback |
-| **GDPR Non-Compliance** | Critical | Legal review of consent flows before launch; data minimisation enforced at schema level; erasure automation tested by QA |
+| **GDPR / CCPA Non-Compliance** | Critical | Legal review of consent flows before launch; data minimisation enforced at schema level; erasure automation tested by QA |
 | **Low Adoption** | High | Freemium model lowers barrier to entry; referral program targeting the Busy Couple demographic to drive household sharing adoption |
-| **90-Day Consent Expiry Churn** | Medium | 7-day pre-expiry reminders; one-tap renewal flow; frictionless re-authentication UX |
-| **DVLA API Unavailability** | Low | Fallback to manual date entry; no reminders triggered until user confirms date |
-| **Aggregator Commercial Risk** | Medium | Dual aggregator strategy (Salt Edge primary, Plaid secondary) reduces single-vendor lock-in |
+| **Consent Expiry Churn** | Medium | 7-day pre-expiry reminders; one-tap renewal flow; frictionless re-authentication UX |
+| **Government Vehicle API Unavailability** | Low | Fallback to manual date entry; no reminders triggered until user confirms date |
+| **Aggregator Commercial Risk** | Medium | Dual aggregator strategy (Plaid primary, Salt Edge secondary) reduces single-vendor lock-in |
 | **Freemium Conversion Failure** | Medium | Monitor conversion funnel from launch; adjust upgrade triggers in first 60 days if conversion is below threshold |
+| **Raw Transaction Privacy Exposure** | High | Aggregated statistics endpoints preferred; server-side-only categorisation where raw access required; no transaction data forwarded to third-party analytics |
+| **Key Management Failure** | Critical | LifeLedger-owned key management with automated rotation; BYOK option for advanced users provides an additional audit layer |
